@@ -29,7 +29,7 @@ export function maneuver(vehicle: Vehicle, target: Point, time: number, throttle
   }
   return { vehicle: {
     position, heading, speed:distance(position,vehicle.position)/dt,
-    charge:Math.max(0,vehicle.charge-dt*(1.55+.55*throttle)),
+    charge:Math.max(0,vehicle.charge-dt*(2.4+.8*throttle)),
     hull:Math.max(0,vehicle.hull-9*exposure*dt-(collision?3.5:0)),
   }, time:time+dt, collision };
 }

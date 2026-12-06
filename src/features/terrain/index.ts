@@ -1,2 +1,2 @@
 export { Chart } from './ui/Chart';
-export { blocked, waterAt, visibility } from './model/field';
+export { blocked, waterAt, visibility, narrowSeep, seepRadius, seabed } from './model/field';

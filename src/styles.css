@@ -102,3 +102,86 @@ dd { margin:0; color:var(--bright); font:16px var(--mono) }
  .fog-label { right:7px }
 }
 @media (prefers-reduced-motion: reduce) { button { transition:none } }
+
+/* ── 校核流程：残液 / 峰对 / 反冲 / 雷达区段 ── */
+.chart-column { display:grid; align-content:start; gap:14px; min-width:0 }
+.chart-notes { display:flex; flex-wrap:wrap; gap:14px; padding:0 4px; color:var(--muted); font:11px var(--mono) }
+.chart-notes span { display:inline-flex; align-items:center; gap:6px }
+.key { width:16px; height:6px; border-radius:2px; display:inline-block }
+.key-residue { background:#6e8d99; opacity:.75 }
+.key-pending { background:#f06a5a }
+.key-supported { background:#7cf3d3 }
+
+.radar .segment-list { list-style:none; margin:0 0 10px; padding:0; display:grid; gap:7px }
+.radar li { border:1px solid var(--edge); border-radius:5px; padding:8px 10px; background:#0c1a22; display:grid; gap:3px }
+.radar li.unresolved { border-color:#7a3f3a }
+.radar li.supported { border-color:#2f6a60 }
+.seg-head { display:flex; align-items:center; gap:7px }
+.seg-head .seg-name { font-size:12px; color:#d8ebe8; flex:1 }
+.seg-head strong { font:14px var(--mono); color:var(--bright) }
+.seg-head .warn-ico { color:#f0a05a } .seg-head .ok-ico { color:#7cf3d3 }
+.radar li small { color:var(--muted); font-size:11px; line-height:1.5 }
+.seg-reason { display:block; color:#b8d4d0 !important }
+.seg-bar { height:4px; background:#163039; border-radius:2px; overflow:hidden }
+.seg-bar i { display:block; height:100%; background:linear-gradient(90deg,#5b8f86,#7cf3d3) }
+.radar li.unresolved .seg-bar i { background:linear-gradient(90deg,#7a3f3a,#f06a5a) }
+.empty { margin:0; color:var(--muted); font-size:12px; line-height:1.6 }
+
+.pair-status { border-top:1px solid var(--edge); padding-top:9px; display:grid; gap:4px }
+.pair-status strong { font-size:13px }
+.pair-status.ok strong { color:#7cf3d3 } .pair-status.pending strong { color:#f0a05a }
+.pair-status small { color:var(--muted); font-size:11px; line-height:1.55 }
+
+.check-list { list-style:none; margin:0; padding:0; display:grid; gap:0; max-height:216px; overflow:auto }
+.check-list li { display:grid; grid-template-columns:44px auto 1fr; gap:8px; align-items:baseline; padding:7px 0; border-top:1px solid var(--edge); font-size:11.5px; line-height:1.5 }
+.check-list time { color:var(--muted); font-family:var(--mono) }
+.check-list .kind { color:var(--bright); font:10px var(--mono); border:1px solid #3d6a6a; border-radius:3px; padding:1px 5px; height:fit-content }
+.check-list li.warn .kind { border-color:#7a4a38; color:#f0b489 }
+.check-list li span:last-child { color:#c3d8d5 }
+
+.pair-card { display:grid; gap:4px; margin:9px 0 4px; padding:9px 10px; background:#0b1b23; border:1px solid var(--edge); border-radius:5px }
+.pair-card strong { font:13px var(--mono); color:#d9eeea }
+.pair-card small { color:var(--muted); font-size:11px; line-height:1.55 }
+.pill { justify-self:start; font:10px var(--mono); padding:2px 7px; border-radius:3px; border:1px solid #3d6a6a; color:#8ad9c4 }
+.pill.pending { border-color:#8a4a3d; color:#f2a183 }
+.impact { display:flex; gap:6px; align-items:flex-start; margin:0 0 8px; color:#f0a05a; font-size:11px; line-height:1.55 }
+
+.sensor-data .carry { display:block }
+.sensor-data .carry.warn { color:#f0a05a }
+.flush { margin-top:7px; background:#14343a; border-color:#5c8880 }
+.flush:hover:not(:disabled) { background:#1d4a4c }
+
+.bottle-grid span { display:flex; justify-content:space-between; align-items:center; gap:4px }
+.bottle-grid .tag { font:9px var(--mono); color:var(--muted); border:1px solid #39565e; border-radius:2px; padding:0 3px }
+.bottle-grid .sealed.pending { border-color:#8a4a3d }
+.bottle-grid .sealed.pending strong { color:#f2a183 }
+.bottle-grid .sealed.pending .tag { color:#f2a183; border-color:#7a4a38 }
+.bottle-grid .why { color:#b3cfca; line-height:1.5 }
+.flush-note { display:flex; gap:8px; align-items:flex-start; margin:0 0 9px; padding:9px 10px; border-radius:5px; border:1px solid var(--edge); background:#0b1b23 }
+.flush-note.ok { border-color:#2f6a60 } .flush-note.warn { border-color:#7a3f3a }
+.flush-note.ok svg { color:#7cf3d3 } .flush-note.warn svg { color:#f0a05a }
+.flush-note strong { display:block; font-size:12px; color:#d9eeea }
+.flush-note small { display:block; color:var(--muted); font-size:11px; line-height:1.5 }
+.hint { display:flex; gap:7px; align-items:flex-start; margin:0 0 9px; color:var(--muted); font-size:11px; line-height:1.55 }
+
+/* ── 记录检视抽屉 ── */
+.inspector { position:fixed; right:18px; bottom:18px; width:min(430px,calc(100vw - 36px)); max-height:min(78vh,640px); overflow:auto; z-index:40; background:#0c1b24; border:1px solid #48727a; border-radius:8px; box-shadow:0 18px 50px #000a }
+.inspector header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 13px; border-bottom:1px solid var(--edge); position:sticky; top:0; background:#0c1b24 }
+.inspector header > div { display:flex; align-items:center; gap:8px; color:var(--bright) }
+.inspector header strong { color:#e0eeed; font-size:14px }
+.inspect-body { padding:11px 13px 14px }
+.inspect-meta { margin:0 0 8px; color:var(--muted); font:11px var(--mono) }
+.inspector table { width:100%; border-collapse:collapse; margin:0 0 9px; font-size:12px }
+.inspector th { text-align:left; color:var(--muted); font:10px var(--mono); padding:3px 4px; border-bottom:1px solid var(--edge) }
+.inspector td { padding:5px 4px; border-bottom:1px solid #1d333c; color:#cfe2df }
+.inspector td.v { text-align:right; font-family:var(--mono) }
+.inspector td.v.ok { color:#7cf3d3 } .inspector td.v.mid { color:#f1c589 } .inspector td.v.warn { color:#f2a183 }
+.inspect-note { margin:7px 0 0; color:var(--muted); font-size:11.5px; line-height:1.6 }
+.inspect-note.warn-text { color:#f2a183 }
+.link { background:none; border:0; padding:0; min-height:0; text-align:left; color:#a9d9cf; text-decoration:underline; text-underline-offset:2px; cursor:pointer; font-size:11.5px; line-height:1.5 }
+.link:hover { background:none; color:#d6fff4 }
+.link.tight { margin-top:4px; font-size:11px; display:inline-block }
+.bottle-open { display:grid; gap:5px; width:100%; text-align:left; background:none; border:0; padding:0; min-height:0; color:inherit }
+.bottle-open:hover { background:none }
+.flush-note { width:100%; text-align:left; cursor:pointer; color:inherit }
+.flush-note:hover { background:#10262f }

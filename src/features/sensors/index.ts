@@ -1,2 +1,4 @@
+export { Sweep } from './ui/Sweep';
 export { SensorPanel } from './ui/SensorPanel';
-export { newReading, scanCost } from './model/readings';
+export { scanCost, newReading } from './model/readings';
+export { measure, strength } from './lib/measure';
